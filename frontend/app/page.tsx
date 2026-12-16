@@ -839,7 +839,7 @@ export default function Page() {
   useEffect(() => {
     const view = document.querySelector(".res-map .route-view");
     if (view) view.toggleAttribute("inert", !!(course && chatOpen));
-    if (course && chatOpen) window.setTimeout(() => document.querySelector<HTMLInputElement>("#chat-panel .composer input:not([type=file])")?.focus(), 50);
+    if (course && chatOpen) window.setTimeout(() => document.querySelector<HTMLInputElement>("#chat-panel .composer input:not([type=file])")?.focus({ preventScroll: true }), 50);   // 포커스 때문에 화면이 아래로 끌려가지 않게
   }, [chatOpen, !!course]);   // eslint-disable-line react-hooks/exhaustive-deps
   const titleKey = course ? course.stops.map((s) => s.id).join(",") + lang : "";
   useEffect(() => {
