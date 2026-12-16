@@ -3496,6 +3496,8 @@ body.is-sorting, body.is-sorting * { cursor: grabbing !important; -webkit-user-s
   background: var(--surface); box-shadow: 0 18px 40px -20px rgba(12, 35, 64, .45); overflow: hidden; }
 .map-chat-host > .panel.chat .chat-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 @media (min-width: 901px) { .planner-shell .course-layout > .res-map > .map-chat-host { left: 18px; } }
+/* 대화창이 열려 있으면 오른쪽 칸이 스크롤을 따라 내려오지 않게: 왼쪽 일정 카드와 위쪽이 늘 맞음 */
+@media (min-width: 901px) { .planner-shell .course-layout > .res-map:has(> .map-chat-host > .panel.chat) { position: relative; top: auto; } }
 @media (max-width: 900px) { .planner-shell .res-map:has(.map-chat-host > .panel.chat) { min-height: min(78dvh, 680px); } }
 
 /* ===== 코스 추천 결과 새 디자인 (2026-11-21 레퍼런스 반영) ===== */
